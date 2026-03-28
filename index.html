@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GranelCo - Venta de Productos a Granel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+World:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00C4CC;
+      --primary-dark: #00A8B2;
+      --primary-light: #33D4DB;
+      --white: #FFFFFF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica World', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: var(--white);
+      color: var(--gray-900);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--gray-900);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: none;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Categories */
+    .categories {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .categories-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .category-btn {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--gray-600);
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0, 196, 204, 0.05);
+    }
+
+    /* Products Grid */
+    .products-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(0, 196, 204, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--gray-50);
+    }
+
+    .product-info {
+      padding: 1.25rem;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0.5rem 0;
+      color: var(--gray-900);
+    }
+
+    .product-description {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .product-price span {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--white);
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.1);
+    }
+
+    .modal-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-category {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0.5rem 0 1rem;
+      color: var(--gray-900);
+    }
+
+    .modal-description {
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quantity-selector label {
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .quantity-input {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .quantity-input button {
+      background: var(--gray-100);
+      border: none;
+      width: 40px;
+      height: 40px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .quantity-input button:hover {
+      background: var(--gray-200);
+    }
+
+    .quantity-input input {
+      width: 60px;
+      height: 40px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: var(--white);
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--gray-900);
+      color: var(--white);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    footer .logo {
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    footer .logo span {
+      color: var(--primary);
+    }
+
+    footer p {
+      color: var(--gray-400);
+      font-size: 0.875rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card {
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .products-grid .product-card:nth-child(1) { animation-delay: 0.05s; }
+    .products-grid .product-card:nth-child(2) { animation-delay: 0.1s; }
+    .products-grid .product-card:nth-child(3) { animation-delay: 0.15s; }
+    .products-grid .product-card:nth-child(4) { animation-delay: 0.2s; }
+    .products-grid .product-card:nth-child(5) { animation-delay: 0.25s; }
+    .products-grid .product-card:nth-child(6) { animation-delay: 0.3s; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">Granel<span>Co</span></div>
+      <button class="cart-btn" id="cartBtn">
+        Carrito
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Productos a Granel de Calidad</h1>
+    <p>Descubre nuestra selección de productos frescos y al mejor precio. ¡Compra directo por WhatsApp!</p>
+  </section>
+
+  <section class="categories">
+    <div class="categories-grid" id="categoriesGrid">
+      <button class="category-btn active" data-category="all">Todos</button>
+      <button class="category-btn" data-category="granos">Granos</button>
+      <button class="category-btn" data-category="semillas">Semillas</button>
+      <button class="category-btn" data-category="frutos">Frutos Secos</button>
+      <button class="category-btn" data-category="especias">Especias</button>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <div class="products-grid" id="productsGrid">
+      <!-- Products will be loaded here -->
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <button class="modal-close" id="modalClose">×</button>
+        <img class="modal-image" id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <div class="modal-category" id="modalCategory"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="quantity-selector">
+          <label>Cantidad:</label>
+          <div class="quantity-input">
+            <button id="qtyMinus">−</button>
+            <input type="number" id="qtyInput" value="1" min="1">
+            <button id="qtyPlus">+</button>
+          </div>
+        </div>
+        <button class="whatsapp-btn" id="whatsappBtn">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>Enviar por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">Granel<span>Co</span></div>
+    <p>© 2025 GranelCo. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = '521234567890'; // CAMBIAR AL NÚMERO REAL
+
+    const products = [
+      {
+        id: 1,
+        name: 'Garbanzo importado',
+        category: 'granos',
+        categoryName: 'Granos',
+        description: 'Garbanzo de alta calidad, importado y seleccionado. Ideal para cocinar sopas, guisos y platillos tradicionales.',
+        price: 45.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1583148023071-a0ecbad4c7e4?w=400'
+      },
+      {
+        id: 2,
+        name: 'Frijol negro refaccionado',
+        category: 'granos',
+        categoryName: 'Granos',
+        description: 'Frijol negro selectedrefaccionado, perfecto para tacos, refritos yplatillos típicos mexicanos.',
+        price: 35.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=400'
+      },
+      {
+        id: 3,
+        name: 'Arroz largo fino',
+        category: 'granos',
+        categoryName: 'Granos',
+        description: 'Arroz de grano largo y fino, ideal para acompañar cualquier comida. Su textura suelta lo hace perfecto.',
+        price: 28.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400'
+      },
+      {
+        id: 4,
+        name: 'Lenteja castellana',
+        category: 'granos',
+        categoryName: 'Granos',
+        description: 'Lenteja castellana de gran tamaño y rápido cocimiento. Rica en proteína y fibra.',
+        price: 42.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1612257416648-ee7a6c6c5a8c?w=400'
+      },
+      {
+        id: 5,
+        name: 'Semilla de girasol',
+        category: 'semillas',
+        categoryName: 'Semillas',
+        description: 'Semilla de girasol pelada, perfecta para cocinar, hornear o añadir a tus ensaladas.',
+        price: 65.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1599435237973-4a4c11bb7837?w=400'
+      },
+      {
+        id: 6,
+        name: 'Semilla de chia',
+        category: 'semillas',
+        categoryName: 'Semillas',
+        description: 'Semilla de chía orgánica, rica en omega-3 y antioxidantes. Ideal para smoothies y postres.',
+        price: 120.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=400'
+      },
+      {
+        id: 7,
+        name: 'Nuez de castilla',
+        category: 'frutos',
+        categoryName: 'Frutos Secos',
+        description: 'Nuez de castilla entera y fresca. Perfecta para snacking o para repostería.',
+        price: 180.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1599598425947-23077d5f200c?w=400'
+      },
+      {
+        id: 8,
+        name: 'Almendra importada',
+        category: 'frutos',
+        categoryName: 'Frutos Secos',
+        description: 'Almendra importada de alta calidad. Perfecta para snacking o para cocinar.',
+        price: 220.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400'
+      },
+      {
+        id: 9,
+        name: 'Pistache importado',
+        category: 'frutos',
+        categoryName: 'Frutos Secos',
+        description: 'Pistache importado, tostado y salado. Un snack saludable y delicioso.',
+        price: 280.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1563208723-22c8a9b4c241?w=400'
+      },
+      {
+        id: 10,
+        name: 'Canela molida',
+        category: 'especias',
+        categoryName: 'Especias',
+        description: 'Canela molida de alta calidad. Perfecta para postres, bebidas y cocina internacional.',
+        price: 85.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1556682896-32eb2ebd3a91?w=400'
+      },
+      {
+        id: 11,
+        name: 'Clavo de olor',
+        category: 'especias',
+        categoryName: 'Especias',
+        description: 'Clavo de olor entero, ideal para dar sabor a guisos, caldos y postres tradicionales.',
+        price: 95.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400'
+      },
+      {
+        id: 12,
+        name: 'Comino molido',
+        category: 'especias',
+        categoryName: 'Especias',
+        description: 'Comino molido de aroma intenso. Esencial para tacos, carnitas y platillos mexicanos.',
+        price: 75.00,
+        unit: 'kg',
+        image: 'https://images.unsplash.com/photo-1599909533681-74084282d4e6?w=400'
+      }
+    ];
+
+    let currentProduct = null;
+    let cart = [];
+
+    // Render products
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productsGrid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card" onclick="openModal(${product.id})">
+          <img class="product-image" src="${product.image}" alt="${product.name}">
+          <div class="product-info">
+            <div class="product-category">${product.categoryName}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description.substring(0, 80)}...</p>
+            <div class="product-price">$${product.price.toFixed(2)} <span>/ ${product.unit}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal functions
+    function openModal(id) {
+      currentProduct = products.find(p => p.id === id);
+      document.getElementById('modalImage').src = currentProduct.image;
+      document.getElementById('modalCategory').textContent = currentProduct.categoryName;
+      document.getElementById('modalTitle').textContent = currentProduct.name;
+      document.getElementById('modalDescription').textContent = currentProduct.description;
+      document.getElementById('modalPrice').innerHTML = `$${currentProduct.price.toFixed(2)} <span>/ ${currentProduct.unit}</span>`;
+      document.getElementById('qtyInput').value = 1;
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    });
+
+    // Quantity controls
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      const input = document.getElementById('qtyInput');
+      if (input.value > 1) input.value = parseInt(input.value) - 1;
+    });
+
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      const input = document.getElementById('qtyInput');
+      input.value = parseInt(input.value) + 1;
+    });
+
+    // WhatsApp
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const qty = document.getElementById('qtyInput').value;
+      const message = encodeURIComponent(
+        `🛒 *Nuevo pedido de GranelCo*\n\n` +
+        `📦 *Producto:* ${currentProduct.name}\n` +
+        `📊 *Cantidad:* ${qty} ${currentProduct.unit}\n` +
+        `💰 *Precio:* $${currentProduct.price.toFixed(2)} / ${currentProduct.unit}\n` +
+        `💵 *Subtotal:* $${(currentProduct.price * qty).toFixed(2)}\n\n` +
+        `Por favor, confirmen mi pedido. ¡Gracias!`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    });
+
+    // Categories
+    document.getElementById('categoriesGrid').addEventListener('click', (e) => {
+      if (e.target.classList.contains('category-btn')) {
+        document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        renderProducts(e.target.dataset.category);
+      }
+    });
+
+    // Cart badge
+    function updateCartBadge() {
+      document.getElementById('cartBadge').textContent = cart.length;
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body>
+</html>
